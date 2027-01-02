@@ -21,14 +21,14 @@ int mod(int a, int b)
 	return r < 0 ? r + b : r;
 }
 
-void fb_fill(uint16_t *fb, uint16_t v)
+void fb_fill(fb_t *fb, uint16_t v)
 {
 	for (int i = 0; i < LED_COLS; i++) {
 		fb[i] = v;
 	}
 }
 
-int ani_xbm_next_frame(xbm_t *xbm, uint16_t *fb, int col, int row)
+int ani_xbm_next_frame(xbm_t *xbm, fb_t *fb, int col, int row)
 {
 	static int i;
 
@@ -43,7 +43,7 @@ int ani_xbm_next_frame(xbm_t *xbm, uint16_t *fb, int col, int row)
 }
 
 int ani_xbm_scroll_up(xbm_t *xbm, int vh,
-				uint16_t *fb, int col, int row)
+				fb_t *fb, int col, int row)
 {
 	static int i;
 
@@ -58,7 +58,7 @@ int ani_xbm_scroll_up(xbm_t *xbm, int vh,
 }
 
 static int scroll_pt_next(xbm_t *xbm, int vh, int pt,
-				uint16_t *fb, int col, int row)
+				fb_t *fb, int col, int row)
 {
 	static int i;
 	xbm_t frame;
@@ -77,7 +77,7 @@ static int scroll_pt_next(xbm_t *xbm, int vh, int pt,
 }
 
 static int scroll_pb_next( xbm_t *xbm, int vh, int pb,
-				uint16_t *fb, int col, int row)
+				fb_t *fb, int col, int row)
 {
 	static int i;
 	xbm_t frame;
@@ -96,7 +96,7 @@ static int scroll_pb_next( xbm_t *xbm, int vh, int pb,
 }
 
 int ani_xbm_scrollup_pad( xbm_t *xbm, int vh, int pt, int pb,
-				uint16_t *fb, int col, int row)
+				fb_t *fb, int col, int row)
 {
 	static int i;
 
@@ -117,7 +117,7 @@ int ani_xbm_scrollup_pad( xbm_t *xbm, int vh, int pt, int pb,
 /**
  * Infinite scroll up
  */
-int ani_xbm_scrollup_inf(xbm_t *xbm, uint16_t *fb,
+int ani_xbm_scrollup_inf(xbm_t *xbm, fb_t *fb,
 				int vh, int col, int row)
 {
 	static int i, r;
@@ -143,7 +143,7 @@ int ani_xbm_scrollup_inf(xbm_t *xbm, uint16_t *fb,
 	return ++i;
 }
 
-int ani_scroll_x(bm_t *bm, uint16_t *fb, int dir)
+int ani_scroll_x(bm_t *bm, fb_t *fb, int dir)
 {
 	int total_steps = bm->width + LED_COLS;
 	int step = mod(bm->anim_step, total_steps);
@@ -160,12 +160,12 @@ int ani_scroll_x(bm_t *bm, uint16_t *fb, int dir)
 	return mod(bm->anim_step, total_steps); // How many steps left until restart again
 }
 
-int ani_scroll_left(bm_t *bm, uint16_t *fb)
+int ani_scroll_left(bm_t *bm, fb_t *fb)
 {
 	return ani_scroll_x(bm, fb, 0);
 }
 
-int ani_scroll_right(bm_t *bm, uint16_t *fb)
+int ani_scroll_right(bm_t *bm, fb_t *fb)
 {
 	return ani_scroll_x(bm, fb, 1);
 }
@@ -188,7 +188,7 @@ static int get_x_offset(bm_t *bm, int frame)
 	return (content_width < LED_COLS) ? (LED_COLS - content_width) / 2 : 0;
 }
 
-void ani_shift_y(bm_t *bm, uint16_t *fb, int y, int frame)
+void ani_shift_y(bm_t *bm, fb_t *fb, int y, int frame)
 {
 	int frame_start = frame * LED_COLS;
 	int x_offset = get_x_offset(bm, frame);
@@ -206,7 +206,7 @@ void ani_shift_y(bm_t *bm, uint16_t *fb, int y, int frame)
 		fb[j] = 0;
 }
 
-void ani_scroll_y(bm_t *bm, uint16_t *fb)
+void ani_scroll_y(bm_t *bm, fb_t *fb)
 {
 	int frame_steps = LED_ROWS * 3; // in-still-out
 	int frames = ALIGN(bm->width, LED_COLS) / LED_COLS;
@@ -224,7 +224,7 @@ void ani_scroll_y(bm_t *bm, uint16_t *fb)
 	}
 }
 
-int ani_scroll_up(bm_t *bm, uint16_t *fb)
+int ani_scroll_up(bm_t *bm, fb_t *fb)
 {
 	ani_scroll_y(bm, fb);
 
@@ -236,7 +236,7 @@ int ani_scroll_up(bm_t *bm, uint16_t *fb)
 	return mod(bm->anim_step, total_steps);
 }
 
-int ani_scroll_down(bm_t *bm, uint16_t *fb)
+int ani_scroll_down(bm_t *bm, fb_t *fb)
 {
 	ani_scroll_y(bm, fb);
 
@@ -248,7 +248,7 @@ int ani_scroll_down(bm_t *bm, uint16_t *fb)
 	return mod(bm->anim_step, total_steps);
 }
 
-static void still(bm_t *bm, uint16_t *fb, int frame)
+static void still(bm_t *bm, fb_t *fb, int frame)
 {
 	int frame_start = frame * LED_COLS;
 	int x_offset = get_x_offset(bm, frame);
@@ -266,7 +266,7 @@ static void still(bm_t *bm, uint16_t *fb, int frame)
 		fb[j] = 0;
 }
 
-static void laser_in(bm_t *bm, uint16_t *fb, int step, int frame, int x_offset)
+static void laser_in(bm_t *bm, fb_t *fb, int step, int frame, int x_offset)
 {
 	int content_cols = LED_COLS - x_offset;
 	int c = mod(step, content_cols);
@@ -283,7 +283,7 @@ static void laser_in(bm_t *bm, uint16_t *fb, int step, int frame, int x_offset)
 		fb[i] = 0;
 }
 
-static void laser_out(bm_t *bm, uint16_t *fb, int step, int frame, int x_offset)
+static void laser_out(bm_t *bm, fb_t *fb, int step, int frame, int x_offset)
 {
 	int content_cols = LED_COLS - x_offset;
 	int c = mod(step, content_cols);
@@ -298,7 +298,7 @@ static void laser_out(bm_t *bm, uint16_t *fb, int step, int frame, int x_offset)
 		fb[i] = 0;
 }
 
-int ani_laser(bm_t *bm, uint16_t *fb)
+int ani_laser(bm_t *bm, fb_t *fb)
 {
 	int frame_steps = LED_COLS * 3; // in-still-out
 	int frames = ALIGN(bm->width, LED_COLS) / LED_COLS;
@@ -336,7 +336,7 @@ static uint32_t b16dialate(uint16_t w, int from, int to)
 	return ret;
 }
 
-static void snowflake_in(bm_t *bm, uint16_t *fb, int step, int frame, int x_offset)
+static void snowflake_in(bm_t *bm, fb_t *fb, int step, int frame, int x_offset)
 {
 	int y = mod(step, LED_ROWS*2) - LED_ROWS;
 	int frame_start = frame * LED_COLS;
@@ -356,7 +356,7 @@ static void snowflake_in(bm_t *bm, uint16_t *fb, int step, int frame, int x_offs
 		fb[i] = 0;
 }
 
-static void snowflake_out(bm_t *bm, uint16_t *fb, int step, int frame, int x_offset)
+static void snowflake_out(bm_t *bm, fb_t *fb, int step, int frame, int x_offset)
 {
 	int y = mod(step, LED_ROWS*2) - LED_ROWS;
 	int frame_start = frame * LED_COLS;
@@ -376,7 +376,7 @@ static void snowflake_out(bm_t *bm, uint16_t *fb, int step, int frame, int x_off
 		fb[i] = 0;
 }
 
-int ani_snowflake(bm_t *bm, uint16_t *fb)
+int ani_snowflake(bm_t *bm, fb_t *fb)
 {
 	int frame_steps = LED_ROWS * 6; // in-still-out, each costs 2xLED_ROWS step
 	int frames = ALIGN(bm->width, LED_COLS) / LED_COLS;
@@ -397,7 +397,7 @@ int ani_snowflake(bm_t *bm, uint16_t *fb)
 	return mod(bm->anim_step, total_steps);
 }
 
-int ani_animation(bm_t *bm, uint16_t *fb)
+int ani_animation(bm_t *bm, fb_t *fb)
 {
 	int frame_steps = ANI_ANIMATION_STEPS;
 	int frames = ALIGN(bm->width, LED_COLS) / LED_COLS;
@@ -411,7 +411,7 @@ int ani_animation(bm_t *bm, uint16_t *fb)
 	return mod(bm->anim_step, total_steps);
 }
 
-int ani_fixed(bm_t *bm, uint16_t *fb)
+int ani_fixed(bm_t *bm, fb_t *fb)
 {
 	int frame_steps = ANI_FIXED_STEPS;
 	int frames = ALIGN(bm->width, LED_COLS) / LED_COLS;
@@ -424,7 +424,7 @@ int ani_fixed(bm_t *bm, uint16_t *fb)
 	return mod(bm->anim_step, total_steps);
 }
 
-static void picture(bm_t *bm, uint16_t *fb, int step, int frame)
+static void picture(bm_t *bm, fb_t *fb, int step, int frame)
 {
 	int hc = LED_COLS / 2;
 	int range = mod(step - 1, LED_COLS);
@@ -449,7 +449,7 @@ static void picture(bm_t *bm, uint16_t *fb, int step, int frame)
 	fb[hc - i] = -1;
 }
 
-static void picture_out(bm_t *bm, uint16_t *fb, int step)
+static void picture_out(bm_t *bm, fb_t *fb, int step)
 {
 	int hc = LED_COLS / 2;
 
@@ -468,7 +468,7 @@ static void picture_out(bm_t *bm, uint16_t *fb, int step)
 	fb[hc - i] = -1;
 }
 
-int ani_picture(bm_t *bm, uint16_t *fb)
+int ani_picture(bm_t *bm, fb_t *fb)
 {
 	int last_steps = LED_COLS / 2;
 	int frame_steps = LED_COLS;
@@ -492,7 +492,7 @@ int ani_picture(bm_t *bm, uint16_t *fb)
 	return mod(bm->anim_step, total_steps);
 }
 
-void ani_marque(bm_t *bm, uint16_t *fb, int step)
+void ani_marque(bm_t *bm, fb_t *fb, int step)
 {
 	int tpl = 0b000100010001;
 
@@ -508,7 +508,7 @@ void ani_marque(bm_t *bm, uint16_t *fb, int step)
 	fb[LED_COLS - 1] = tpl >> ((step + 3) % 4);
 }
 
-void ani_flash(bm_t *bm, uint16_t *fb, int step)
+void ani_flash(bm_t *bm, fb_t *fb, int step)
 {
 	if (!(step % 2))
 		fb_fill(fb, 0);

@@ -155,7 +155,7 @@ static tmosTaskID common_taskid = INVALID_TASK_ID ;
 // Set when power-off waits for the boot key to be released
 static uint8_t poweroff_pending;
 
-volatile uint16_t fb[LED_COLS] = {0};
+fb_t fb[LED_COLS] = {0};
 volatile int mode, is_play_sequentially = 1;
 static int clock_active = 0;
 
@@ -255,7 +255,7 @@ static uint16_t common_tasks(tmosTaskID task_id, uint16_t events)
 
 	if(events & ANI_NEXT_STEP) {
 
-		static int (*animations[])(bm_t *bm, uint16_t *fb) = {
+		static int (*animations[])(bm_t *bm, fb_t *fb) = {
 			ani_scroll_left,
 			ani_scroll_right,
 			ani_scroll_up,
@@ -383,7 +383,7 @@ static void start_ble_animation()
 	tmos_stop_task(common_taskid, ANI_NEXT_STEP);
 	tmos_stop_task(common_taskid, ANI_MARQUE);
 	tmos_stop_task(common_taskid, ANI_FLASH);
-	memset(fb, 0, sizeof(fb));
+	fb_clear(fb);
 
 	tmos_start_reload_task(common_taskid, BLE_NEXT_STEP, 500000 / 625);
 }
@@ -411,7 +411,7 @@ static void stop_all_animation()
 	tmos_stop_task(common_taskid, ANI_MARQUE);
 	tmos_stop_task(common_taskid, ANI_FLASH);
 	tmos_stop_task(common_taskid, BLE_NEXT_STEP);
-	memset(fb, 0, sizeof(fb));
+	fb_clear(fb);
 }
 
 int streaming_enabled;
@@ -434,7 +434,7 @@ uint8_t stream_bitmap(uint8_t *params, uint16_t len)
 		return -1;
 	}
 
-	tmos_memcpy(fb, params, min(LED_COLS * 2, len));
+	fb_load(fb, params, min(LED_COLS * 2, len));
 	return 0;
 }
 
@@ -498,7 +498,7 @@ static void fb_puts_small(char *s, int len, int col, int row)
 
 static void disp_auth_code(uint16_t code)
 {
-	memset(fb, 0, sizeof(fb));
+	fb_clear(fb);
 	char buf[5];
 	buf[0] = '0' + (code / 1000) % 10;
 	buf[1] = '0' + (code / 100)  % 10;
@@ -517,7 +517,7 @@ void disp_ota_progress(uint8_t percent)
 	}
 	if (percent > 100) percent = 100;
 
-	memset((void *)fb, 0, sizeof(fb));
+	fb_clear(fb);
 	fb_puts_small("UPDATING", 8, 6, 0);
 
 	char buf[5];
@@ -541,7 +541,7 @@ static void disp_clock()
 {
 	uint16_t year, month, day, hour, minute, second;
 	RTC_GetTime(&year, &month, &day, &hour, &minute, &second);
-	memset(fb, 0, sizeof(fb));
+	fb_clear(fb);
 
 	char buf[6];
 	buf[0] = '0' + hour / 10;
@@ -556,7 +556,7 @@ static void disp_clock()
 
 static void disp_menu()
 {
-	memset(fb, 0, sizeof(fb));
+	fb_clear(fb);
 
 	int page = menu_cursor / 2;
 	int item0 = page * 2;
@@ -660,7 +660,7 @@ static void disp_stopwatch()
 	buf[6] = '0' + centis % 10;
 	buf[7] = '\0';
 
-	memset(fb, 0, sizeof(fb));
+	fb_clear(fb);
 	fb_puts(buf, 7, 2, 2);
 }
 
@@ -693,7 +693,7 @@ static int clock_submenu_sel = 0;
 
 static void disp_clock_submenu()
 {
-	memset(fb, 0, sizeof(fb));
+	fb_clear(fb);
 	if (clock_submenu_sel == 0)
 		fb_putchar_small('>', 0, 0);
 	else
@@ -735,7 +735,7 @@ static int security_submenu_sel = 0;  // 0 = ENABLE, 1 = DISABLE
 
 static void disp_security_submenu()
 {
-	memset(fb, 0, sizeof(fb));
+	fb_clear(fb);
 	if (security_submenu_sel == 0)
 		fb_putchar_small('>', 0, 0);
 	else
@@ -824,7 +824,7 @@ static int games_submenu_sel = 0;
 
 static void disp_games_submenu(void)
 {
-	memset(fb, 0, sizeof(fb));
+	fb_clear(fb);
 	static const char *labels[] = { "SNAKE", "FLAPPY", "PONG" };
 
 	int page  = games_submenu_sel / 2;
@@ -854,13 +854,13 @@ static void games_submenu_select(void)
 	stop_all_animation();
 	switch (games_submenu_sel) {
 		case 0:
-			game_start((uint16_t *)fb);
+			game_start(fb);
 			break;
 		case 1:
-			flappy_start((uint16_t *)fb);
+			flappy_start(fb);
 			break;
 		case 2:
-			pong_start((uint16_t *)fb);
+			pong_start(fb);
 			break;
 	}
 }
@@ -967,7 +967,7 @@ static void mode_setup_normal()
 
 static void disp_ble_off()
 {
-	memset(fb, 0, sizeof(fb));
+	fb_clear(fb);
 	fb_puts_small("BLUETOOTH", 9, 4, 0);
 	fb_puts_small("OFF", 3, 4, 6);
 }

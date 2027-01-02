@@ -32,7 +32,7 @@ typedef struct {
 } Pipe;
 
 static tmosTaskID  flappy_taskid = INVALID_TASK_ID;
-static uint16_t   *flappy_fb;
+static fb_t       *flappy_fb;
 
 static int   bird_y;    
 static int   bird_vel;  
@@ -83,7 +83,7 @@ static void flappy_die(void)
 {
     tmos_stop_task(flappy_taskid, EVT_GAME_TICK);
 
-    memset(flappy_fb, 0, LED_COLS * sizeof(uint16_t));
+    fb_clear(flappy_fb);
 
     char buf[10];
     game_puts("SCORE:", 2, 0);
@@ -163,10 +163,10 @@ void flappy_init(void)
     flappy_taskid = TMOS_ProcessEventRegister(flappy_task);
 }
 
-void flappy_start(uint16_t *fb)
+void flappy_start(fb_t *fb)
 {
     flappy_fb = fb;
-    memset(flappy_fb, 0, LED_COLS * sizeof(uint16_t));
+    fb_clear(flappy_fb);
 
     // seeding
     uint16_t yr, mo, dy, hr, mn, sc;

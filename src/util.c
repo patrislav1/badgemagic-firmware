@@ -1,16 +1,27 @@
 #include <errno.h>
 #include <stddef.h>
+#include <string.h>
 
 #include "font.h"
 #include "leddrv.h"
 
-void clear_screen(uint16_t *fb) {
+void fb_clear(fb_t *fb)
+{
+	memset((void *)fb, 0, LED_COLS * sizeof(fb_t));
+}
+
+void fb_load(fb_t *fb, const void *src, size_t len)
+{
+	memcpy((void *)fb, src, len);
+}
+
+void clear_screen(fb_t *fb) {
     for (int i = 0; i < LED_COLS; i++) {
         fb[i] = 0;
     }
 }
 
-void fb_displaychar(char c, int col, int row, uint16_t *fb)
+void fb_displaychar(char c, int col, int row, fb_t *fb)
 {
 	for (int i=0; i < 6; i++) {
 		if (col + i >= LED_COLS) break;
@@ -19,7 +30,7 @@ void fb_displaychar(char c, int col, int row, uint16_t *fb)
 	}
 }
 
-void fb_displays(char *s, int len, int col, int row, uint16_t *fb)
+void fb_displays(char *s, int len, int col, int row, fb_t *fb)
 {
 	while (*s && len--) {
 		fb_displaychar(*s, col, row, fb);

@@ -7,7 +7,7 @@
  * Draw bitmap file to fb at (col, row)
  * if bitmap file larger than fb, it will be stripped out
  */
-void xbm2fb(xbm_t *xbm, uint16_t *fb, int col, int row)
+void xbm2fb(xbm_t *xbm, fb_t *fb, int col, int row)
 {
 	int W = ALIGN_8BIT(xbm->w);
 	uint16_t *tmpfb = calloc(W, sizeof(*tmpfb));
@@ -30,7 +30,7 @@ void xbm2fb(xbm_t *xbm, uint16_t *fb, int col, int row)
 	free(tmpfb);
 }
 
-void xbm2fb_dirty(xbm_t *xbm, uint16_t *fb, int col, int row)
+void xbm2fb_dirty(xbm_t *xbm, fb_t *fb, int col, int row)
 {
 	// Byte align for xbm bytes
 	int W = ALIGN_8BIT(xbm->w);

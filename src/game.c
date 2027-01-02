@@ -24,7 +24,7 @@ typedef enum {
 } Direction;
 
 static tmosTaskID  game_taskid = INVALID_TASK_ID;
-static uint16_t   *game_fb;
+static fb_t       *game_fb;
 static Direction   cur_dir, next_dir;
 static uint16_t    score;
 static int         speed_ms;
@@ -75,7 +75,7 @@ static void show_score(void){
         data_write_highscore(hs);
     }
 
-    memset(game_fb, 0, LED_COLS * sizeof(uint16_t));
+    fb_clear(game_fb);
 
     char buf[10];
 
@@ -226,10 +226,10 @@ void game_init(void)
     game_taskid = TMOS_ProcessEventRegister(game_task);
 }
 
-void game_start(uint16_t *fb)
+void game_start(fb_t *fb)
 {
     game_fb = fb;
-    memset(game_fb, 0, LED_COLS * sizeof(uint16_t));
+    fb_clear(game_fb);
     init_game();
     draw_pixel(food.x, food.y, 1);
 #if HW_KEY_COUNT == 4

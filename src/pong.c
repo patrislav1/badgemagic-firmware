@@ -31,7 +31,7 @@ static void move_paddle_down(void);
 #define COL_BALL_SPAWN      (LED_COLS / 2)
 
 static tmosTaskID  pong_taskid = INVALID_TASK_ID;
-static uint16_t   *pong_fb;
+static fb_t       *pong_fb;
 
 static int ball_x, ball_y;
 static int ball_dx, ball_dy;   
@@ -75,7 +75,7 @@ static void game_puts(const char *s, int col, int row)
 
 static void show_result(uint8_t player_won)
 {
-    memset(pong_fb, 0, LED_COLS * sizeof(uint16_t));
+    fb_clear(pong_fb);
 
     if (player_won)
         game_puts("WIN", 6, 0);
@@ -258,10 +258,10 @@ void pong_init(void)
     pong_taskid = TMOS_ProcessEventRegister(pong_task);
 }
 
-void pong_start(uint16_t *fb)
+void pong_start(fb_t *fb)
 {
     pong_fb = fb;
-    memset(pong_fb, 0, LED_COLS * sizeof(uint16_t));
+    fb_clear(pong_fb);
 
     // similar to snake 
     uint16_t yr, mo, dy, hr, mn, sc;
