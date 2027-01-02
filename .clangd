@@ -1,0 +1,11 @@
+# Firmware (CH582 RISC-V) target — clangd otherwise assumes the host x86_64
+# target and cannot map -march=rv32imac, failing every request with
+# "-32001 invalid AST". Host-side tools (tools/) must keep the default target.
+If:
+  PathExclude: [tools/.*]
+CompileFlags:
+  Add:
+    - --target=riscv32-unknown-elf
+    - -I/opt/RISC-V_Embedded_GCC/riscv-none-embed/include
+    - -I/opt/RISC-V_Embedded_GCC/lib/gcc/riscv-none-embed/8.2.0/include
+    - -I/opt/RISC-V_Embedded_GCC/lib/gcc/riscv-none-embed/8.2.0/include-fixed

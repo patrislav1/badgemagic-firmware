@@ -1,0 +1,12 @@
+# Host-side emulator: standalone cc build, see its Makefile. Without this,
+# clangd picks up the repository's firmware compile_commands.json and tries to
+# compile these files for RISC-V.
+CompileFlags:
+  CompilationDatabase: .
+  Add:
+    - '-x'
+    - 'c'
+    - -std=c11
+    - -DEMU
+    - -Iinclude
+    - -I../../src
