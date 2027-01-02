@@ -19,7 +19,7 @@ void usb_set_address(uint8_t ad)
 	address = ad;
 }
 
-void ctrl_start_load_block(void *buf, uint16_t len)
+void ctrl_start_load_block(const void *buf, uint16_t len)
 {
 	usb_start_load_block(ep0buf, buf, len, 1);
 }
@@ -53,7 +53,7 @@ static void ep_handler()
 	switch(token) {
 
 	case UIS_TOKEN_SETUP:
-		print_setuppk(req);
+		print_setuppk(request);
 
 		if (recip == USB_REQ_RECIP_DEVICE) {
 			handle_devreq(request);

@@ -10,7 +10,7 @@
 #include <stddef.h>
 
 typedef struct {
-	uint8_t *bytes;
+	const uint8_t *bytes;
 	int size;
 } byte_t;
 

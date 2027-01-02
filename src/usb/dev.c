@@ -54,11 +54,11 @@ static uint16_t product_info[] = {
 };
 
 static uint16_t serial_number[] = {
+	(
 #ifndef HARDWARE_REV1
 	4 +
 #endif
-	(12 + sizeof(VERSION_ABBR) - 1) * 2 | /* bLength */
-	0x03 << 8, /* bDescriptorType */
+	((12 + sizeof(VERSION_ABBR) - 1) * 2)) | (0x03 << 8), /* bLength | bDescriptorType */
 
 	/* bString */
 	'B', 'M', '1', '1', '4', '4', 
@@ -91,15 +91,16 @@ static void desc_config(USB_SETUP_REQ *request)
 
 static void desc_string(USB_SETUP_REQ *request)
 {
-	uint8_t *string_index[32] = {
+	static const void *string_index[] = {
 		lang_desc,
 		vendor_info,
 		product_info,
 		serial_number
 	};
 	uint8_t index = request->wValue & 0xff;
-	if (index <= sizeof(string_index))
-		ctrl_start_load_block(string_index[index], string_index[index][0]);
+	if (index < sizeof(string_index) / sizeof(string_index[0]))
+		ctrl_start_load_block(string_index[index],
+				((const uint8_t *)string_index[index])[0]);
 }
 
 static void dev_getDesc(USB_SETUP_REQ *request)

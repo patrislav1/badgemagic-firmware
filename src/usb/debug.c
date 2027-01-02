@@ -4,12 +4,12 @@ void print_setuppk(USB_SETUP_REQ *request)
 {
 	PRINT("Setup request:\n");
 
-	char *dir[] = {"OUT", "IN"};
-	char *type[] = {"Standard", "Class", "Vendor", "Reserved Type"};
-	char *recipient[] = {
+	char *dir[] __attribute__((unused)) = {"OUT", "IN"};
+	char *type[] __attribute__((unused)) = {"Standard", "Class", "Vendor", "Reserved Type"};
+	char *recipient[] __attribute__((unused)) = {
 		"Device", "Interface", "Endpoint", "Other","Reserved Recipient"
 	};
-	char *bRequest[] = {
+	char *bRequest[] __attribute__((unused)) = {
 		"GET_STATUS",
 		"CLEAR_FEATURE",
 		"Reserved",
@@ -26,8 +26,8 @@ void print_setuppk(USB_SETUP_REQ *request)
 	};
 
 	uint8_t t = request->bRequestType;
-	uint8_t req = request->bRequest;
-	uint8_t type_val = (t & USB_REQ_TYP_MASK) >> 5;
+	uint8_t req __attribute__((unused)) = request->bRequest;
+	uint8_t type_val __attribute__((unused)) = (t & USB_REQ_TYP_MASK) >> 5;
 	uint8_t recip_val = t & USB_REQ_RECIP_MASK;
 	if (recip_val > 4)
 		recip_val = 4;
@@ -49,14 +49,14 @@ void print_setuppk(USB_SETUP_REQ *request)
 
 void print_status_reg()
 {
-	char *token_type[] = {
+	char *token_type[] __attribute__((unused)) = {
 		"OUT", "SOF","IN", "SETUP",
 	};
 	uint8_t reg = R8_USB_INT_ST;
-	uint8_t is_setup = reg & RB_UIS_SETUP_ACT;
-	uint8_t toggle = reg & RB_UIS_TOG_OK;
-	uint8_t token = (reg & MASK_UIS_TOKEN) >> 4;
-	uint8_t ep_num = reg & MASK_UIS_ENDP;
+	uint8_t is_setup __attribute__((unused)) = reg & RB_UIS_SETUP_ACT;
+	uint8_t toggle __attribute__((unused)) = reg & RB_UIS_TOG_OK;
+	uint8_t token __attribute__((unused)) = (reg & MASK_UIS_TOKEN) >> 4;
+	uint8_t ep_num __attribute__((unused)) = reg & MASK_UIS_ENDP;
 	PRINT("usb: Status reg: 0x%02x (%s|%s|%s|EP:%d)\n", reg, 
 				is_setup ? "SETUP??" : "0",
 				toggle ? "TOGGLE OK" : "0", token_type[token], ep_num);
@@ -65,13 +65,13 @@ void print_status_reg()
 void print_intflag_reg()
 {
 	uint8_t reg = R8_USB_INT_FG;
-	uint8_t is_nak = reg & RB_U_IS_NAK;
-	uint8_t tog_ok = reg & RB_U_TOG_OK;
-	uint8_t sie = reg & RB_U_SIE_FREE;
-	uint8_t overflow = reg & RB_UIF_FIFO_OV;
-	uint8_t suspend = reg & RB_UIF_SUSPEND;
-	uint8_t xfer_complete = reg & RB_UIF_TRANSFER;
-	uint8_t bus_reset = reg & RB_UIF_BUS_RST;
+	uint8_t is_nak __attribute__((unused)) = reg & RB_U_IS_NAK;
+	uint8_t tog_ok __attribute__((unused)) = reg & RB_U_TOG_OK;
+	uint8_t sie __attribute__((unused)) = reg & RB_U_SIE_FREE;
+	uint8_t overflow __attribute__((unused)) = reg & RB_UIF_FIFO_OV;
+	uint8_t suspend __attribute__((unused)) = reg & RB_UIF_SUSPEND;
+	uint8_t xfer_complete __attribute__((unused)) = reg & RB_UIF_TRANSFER;
+	uint8_t bus_reset __attribute__((unused)) = reg & RB_UIF_BUS_RST;
 	PRINT("usb: Interrupt reg: 0x%02x (%s|%s|%s|%s|%s|%s)\n", reg, 
 				is_nak ? "NAK received" : "0",
 				tog_ok ? "Toggle ok" : "0",

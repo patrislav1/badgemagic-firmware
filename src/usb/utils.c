@@ -35,7 +35,7 @@ static void __handshake(uint8_t ep_num, int dir, int type, int tog, uint8_t len)
 	if (ep_num > 7)
 		return;
 
-	char *type_mean[] = { "ACK", "NO_RESP", "NAK", "STALL"};
+	char *type_mean[] __attribute__((unused)) = { "ACK", "NO_RESP", "NAK", "STALL"};
 	PRINT("Loaded %d byte, DATA%d with an %s to EP%dIN.\n",
 			len, tog != 0, type_mean[type], ep_num);
 
@@ -69,11 +69,11 @@ int handshake_sent()
 	return res_sent;
 }
 
-static uint8_t *p_buf;
+static const uint8_t *p_buf;
 static uint16_t remain_len, req_len, _tog;
 
 static uint16_t 
-load_chunk(void *ep_buf, void *block, uint16_t block_len, uint16_t req_len, 
+load_chunk(void *ep_buf, const void *block, uint16_t block_len, uint16_t req_len, 
 				int tog)
 {
 	_TRACE();
@@ -119,7 +119,7 @@ int usb_load_next_chunk()
 }
 
 uint16_t
-usb_start_load_block(void *ep_IN_buf, void *buf, uint16_t len, int tog)
+usb_start_load_block(void *ep_IN_buf, const void *buf, uint16_t len, int tog)
 {
 	_TRACE();
 	req_len = len;

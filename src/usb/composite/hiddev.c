@@ -13,7 +13,7 @@ static __attribute__((aligned(4))) uint8_t ep_buf[64 + 64];
 static uint8_t *const ep_out = ep_buf;
 static uint8_t *const ep_in = ep_buf + 64;
 
-static void (*on_write)(uint8_t *buf, uint16_t len);
+static int (*on_write)(uint8_t *buf, uint16_t len);
 
 static USB_ITF_DESCR if_desc = {
 	.bLength = sizeof(USB_ITF_DESCR),
@@ -211,7 +211,7 @@ int hiddev_tx_poll(uint8_t *buf, int len, uint16_t timeout_ms)
 	return 0;
 }
 
-void hiddev_onWrite(void (*cb)(uint8_t *buf, uint16_t len))
+void hiddev_onWrite(int (*cb)(uint8_t *buf, uint16_t len))
 {
 	on_write = cb;
 }

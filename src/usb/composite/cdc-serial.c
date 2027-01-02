@@ -13,14 +13,12 @@
 #define USB_DESCTYPE_CS_INTERFACE 0x24
 
 static __attribute__((aligned(4))) uint8_t noti_ep_buf[64 + 64]; 
-static uint8_t *const noti_ep_out = noti_ep_buf;
-static uint8_t *const noti_ep_in = noti_ep_buf + 64;
 
 static __attribute__((aligned(4))) uint8_t data_ep_buf[64 + 64]; 
 static uint8_t *const data_ep_out = data_ep_buf;
 static uint8_t *const data_ep_in = data_ep_buf + 64;
 
-static void (*on_write)(uint8_t *buf, uint16_t len);
+static int (*on_write)(uint8_t *buf, uint16_t len);
 
 /* CDC Communication interface */
 static USB_ITF_DESCR acm_if_desc = {
@@ -177,7 +175,7 @@ int cdc_tx_poll(uint8_t *buf, int len, uint16_t timeout_ms)
 	return 0;
 }
 
-void cdc_onWrite(void (*cb)(uint8_t *buf, uint16_t len))
+void cdc_onWrite(int (*cb)(uint8_t *buf, uint16_t len))
 {
 	on_write = cb;
 }

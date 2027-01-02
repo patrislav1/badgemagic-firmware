@@ -1,7 +1,7 @@
 #include "bmlist.h"
 #include <memory.h>
 
-volatile static bm_t *current, *head, *tail;
+static bm_t *current, *head, *tail;
 
 static void bm_add(bm_t *new, bm_t *prev, bm_t *next)
 {

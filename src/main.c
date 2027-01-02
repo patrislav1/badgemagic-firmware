@@ -76,7 +76,7 @@ static void ota_confirm_boot(void)
 		return; // already confirmed, nothing to do
 	}
 
-	uint8_t r_st, e_st, w_st;
+	uint8_t r_st __attribute__((unused)), e_st __attribute__((unused)), w_st __attribute__((unused));
 	uint8_t block_buf[16];
 
 	r_st = EEPROM_READ(OTA_DATAFLASH_ADD, (uint32_t *)&block_buf[0], 4);
@@ -1030,7 +1030,7 @@ int main()
 #endif
 	cfg_init();
 	xbm_t spl = {
-		.bits = &(badge_cfg.splash_bm_bits),
+		.bits = badge_cfg.splash_bm_bits,
 		.w = badge_cfg.splash_bm_w,
 		.h = badge_cfg.splash_bm_h,
 		.fh = badge_cfg.splash_bm_fh,

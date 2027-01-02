@@ -16,8 +16,8 @@ int if_cb_register(uint8_t if_num, void (*cb)(USB_SETUP_REQ *request));
 void dma_register(uint8_t endpoint_number, void *buf_addr);
 
 uint16_t
-usb_start_load_block(void *ep_IN_buf, void *buf, uint16_t len, int tog);
-void ctrl_start_load_block(void *buf, uint16_t len);
+usb_start_load_block(void *ep_IN_buf, const void *buf, uint16_t len, int tog);
+void ctrl_start_load_block(const void *buf, uint16_t len);
 int usb_load_next_chunk();
 void usb_flush();
 
