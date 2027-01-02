@@ -29,6 +29,7 @@ void power_init()
 	ADC_ExtSingleChSampInit(SampleFreq_3_2, ADC_PGA_0);
 
 	int16_t adc_calib = ADC_DataCalib_Rough();
+    (void)adc_calib; // Suppress -Wunused in case DEBUG is not set
 	PRINT("RoughCalib_Value = %d \n", adc_calib);
 
 	ADC_ChannelCfg(1);
@@ -40,6 +41,7 @@ int batt_raw()
 
 	PRINT("ADC reading: \n");
 	uint16_t buf[20];
+    (void)buf;  // Suppress -Wunused in case DEBUG is not set
 	for(int i = 0; i < 20; i++) {
 		uint16_t adc = ADC_ExcutSingleConver();
 		ret += adc;
